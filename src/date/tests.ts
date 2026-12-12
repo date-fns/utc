@@ -126,6 +126,26 @@ describe("UTCDate", () => {
     it.todo("sets UTC seconds");
   });
 
+  it("formats invalid dates like native Date", () => {
+    const date = new UTCDate(NaN);
+    expect(date.toString()).toBe("Invalid Date");
+    expect(date.toDateString()).toBe("Invalid Date");
+    expect(date.toTimeString()).toBe("Invalid Date");
+    expect(String(date)).toBe("Invalid Date");
+  });
+
+  it.each([
+    ["1970-01-01T00:00:00.000Z", "Thu Jan 01 1970"],
+    ["0001-02-10T00:00:00.000Z", "Sat Feb 10 0001"],
+    ["-000001-01-02T00:00:00.000Z", "Sat Jan 02 -0001"],
+  ])("pads UTC date fields for %s", (iso, expected) => {
+    const date = new UTCDate(iso);
+    expect(date.toDateString()).toBe(expected);
+    expect(date.toString()).toBe(
+      `${expected} 00:00:00 GMT+0000 (Coordinated Universal Time)`,
+    );
+  });
+
   describe("toString", () => {
     it("returns string representing the given date in UTC timezone", () => {
       expect(new UTCDate(1987, 1, 11, 12, 13, 14, 15).toString()).toBe(
