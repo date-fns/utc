@@ -1,6 +1,6 @@
 export class UTCDateMini extends Date {
   constructor() {
-    super();
+    super(0);
 
     this.setTime(
       arguments.length === 0
