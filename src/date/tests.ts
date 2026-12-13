@@ -1,6 +1,7 @@
 import FakeTimers from "@sinonjs/fake-timers";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { UTCDate } from "./index.js";
+import { UTCDateMini } from "./mini.js";
 
 describe("UTCDate", () => {
   it("creates date in UTC", () => {
@@ -261,5 +262,13 @@ describe("UTCDate", () => {
       expect(+new Date()).toBe(expected);
       expect(+new UTCDate()).toBe(expected);
     });
+  });
+});
+
+describe("UTCDateMini", () => {
+  it("can be used as an instance type", () => {
+    const dates: UTCDateMini[] = [new UTCDateMini(0), new UTCDate(0)];
+    expect(dates.map((date) => date.getTimezoneOffset())).toEqual([0, 0]);
+    expect(dates.every((date) => date instanceof UTCDateMini)).toBe(true);
   });
 });

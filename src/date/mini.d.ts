@@ -1,5 +1,3 @@
-import { type UTCDate } from "./index.js";
-
 /**
  * UTC date class. It maps getters and setters to corresponding UTC methods,
  * forcing all calculations in the UTC time zone.
@@ -12,4 +10,6 @@ import { type UTCDate } from "./index.js";
  *
  * For the complete version, see `UTCDate`.
  */
-export const UTCDateMini: typeof UTCDate;
+export class UTCDateMini extends Date {
+  getTimezoneOffset(): 0;
+}
