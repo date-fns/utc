@@ -15,19 +15,26 @@ import { UTCDateMini } from "./mini.js";
  */
 export class UTCDate extends UTCDateMini {
   toString() {
+    if (Number.isNaN(Date.prototype.getTime.call(this))) return "Invalid Date";
+
     const date = this.toDateString();
     const time = this.toTimeString();
     return `${date} ${time}`;
   }
 
   toDateString() {
+    if (Number.isNaN(Date.prototype.getTime.call(this))) return "Invalid Date";
+
     const weekday = weekdayFormat.format(this);
     const date = dateFormat.format(this);
     const year = this.getFullYear();
-    return `${weekday} ${date} ${year}`;
+    const paddedYear = String(Math.abs(year)).padStart(4, "0");
+    return `${weekday} ${date} ${year < 0 ? "-" : ""}${paddedYear}`;
   }
 
   toTimeString() {
+    if (Number.isNaN(Date.prototype.getTime.call(this))) return "Invalid Date";
+
     const time = timeFormat.format(this);
     return `${time} GMT+0000 (Coordinated Universal Time)`;
   }
@@ -61,7 +68,7 @@ var weekdayFormat = new Intl.DateTimeFormat("en-US", {
 
 var dateFormat = new Intl.DateTimeFormat("en-US", {
   month: "short",
-  day: "numeric",
+  day: "2-digit",
   timeZone: "UTC",
 });
 
