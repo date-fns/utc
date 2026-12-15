@@ -159,6 +159,25 @@ describe("UTCDate", () => {
       );
     });
 
+    it("does not coerce the receiver while checking its timestamp", () => {
+      let calls = 0;
+      class CountingUTCDate extends UTCDate {
+        valueOf() {
+          calls++;
+          return super.valueOf();
+        }
+      }
+
+      expect(new CountingUTCDate(0).toString()).toBe(
+        "Thu Jan 01 1970 00:00:00 GMT+0000 (Coordinated Universal Time)",
+      );
+      expect(calls).toBe(3);
+
+      calls = 0;
+      expect(new CountingUTCDate(NaN).toString()).toBe("Invalid Date");
+      expect(calls).toBe(0);
+    });
+
     it("works with Symbol.toPrimitive", () => {
       expect(
         new UTCDate(1987, 1, 11, 12, 13, 14, 15)[Symbol.toPrimitive]("string"),

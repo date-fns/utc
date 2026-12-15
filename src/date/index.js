@@ -15,7 +15,7 @@ import { UTCDateMini } from "./mini.js";
  */
 export class UTCDate extends UTCDateMini {
   toString() {
-    if (Number.isNaN(+this)) return "Invalid Date";
+    if (Number.isNaN(Date.prototype.getTime.call(this))) return "Invalid Date";
 
     const date = this.toDateString();
     const time = this.toTimeString();
@@ -23,7 +23,7 @@ export class UTCDate extends UTCDateMini {
   }
 
   toDateString() {
-    if (Number.isNaN(+this)) return "Invalid Date";
+    if (Number.isNaN(Date.prototype.getTime.call(this))) return "Invalid Date";
 
     const weekday = weekdayFormat.format(this);
     const date = dateFormat.format(this);
@@ -33,7 +33,7 @@ export class UTCDate extends UTCDateMini {
   }
 
   toTimeString() {
-    if (Number.isNaN(+this)) return "Invalid Date";
+    if (Number.isNaN(Date.prototype.getTime.call(this))) return "Invalid Date";
 
     const time = timeFormat.format(this);
     return `${time} GMT+0000 (Coordinated Universal Time)`;
