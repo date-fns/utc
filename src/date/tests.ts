@@ -172,6 +172,14 @@ describe("UTCDate", () => {
     });
   });
 
+  it("keeps UTC when the time zone option is undefined", () => {
+    const date = new UTCDate(1999, 11, 31, 23, 59, 59);
+    const options = { timeZone: undefined };
+    expect(date.toLocaleString("en-GB", options)).toBe("31/12/1999, 23:59:59");
+    expect(date.toLocaleDateString("en-GB", options)).toBe("31/12/1999");
+    expect(date.toLocaleTimeString("en-GB", options)).toBe("23:59:59");
+  });
+
   describe("toLocaleString", () => {
     it("returns localized date time string", () => {
       expect(
